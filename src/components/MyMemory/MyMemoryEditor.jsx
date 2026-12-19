@@ -6,7 +6,7 @@ import Button from "../common/Button";
 import "./MyMemoryEditor.css";
 import AutoResizeTextarea from "../common/AutoResizeTextarea";
 
-const MAX_IMAGE_SIZE = 50 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 서버 한도와 같게
 
 const MyMemoryEditor = ({
   initialTitle = "",
@@ -49,7 +49,7 @@ const MyMemoryEditor = ({
   const handleAddImageBlob = async (blob, callback) => {
     try {
       if (blob.size > MAX_IMAGE_SIZE) {
-        alert("이미지 용량은 최대 50MB까지 업로드할 수 있습니다.");
+        alert("이미지 용량은 최대 10MB까지 업로드할 수 있습니다.");
         return;
       }
 

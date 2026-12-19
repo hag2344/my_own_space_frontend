@@ -6,7 +6,7 @@ import { bookReportApi, unwrapResponse } from "../../api/bookreportApi";
 import Button from "../common/Button";
 import AutoResizeTextarea from "../common/AutoResizeTextarea";
 
-const MAX_IMAGE_SIZE = 50 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 서버 한도와 같게
 
 const BookReportEditor = ({ initData, onSubmit }) => {
   const [form, setForm] = useState({
@@ -58,7 +58,7 @@ const BookReportEditor = ({ initData, onSubmit }) => {
   const uploadCoverImage = async (file) => {
     if (!file) return;
     if (file.size > MAX_IMAGE_SIZE) {
-      alert("이미지 용량은 최대 50MB까지 업로드할 수 있습니다.");
+      alert("이미지 용량은 최대 10MB까지 업로드할 수 있습니다.");
       return;
     }
 
@@ -191,7 +191,7 @@ const BookReportEditor = ({ initData, onSubmit }) => {
           )}
           <input
             type="file"
-            accept="image/*"
+            accept="image/png,image/jpeg,image/gif,image/webp"
             ref={fileInputRef}
             style={{ display: "none" }}
             onChange={handleFileChange}

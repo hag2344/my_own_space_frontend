@@ -1,6 +1,7 @@
 import "./MyMemoryDetailViewer.css";
 import Button from "../common/Button";
 import { formatKoreanDateTimeShort } from "../../utils/dateFormat";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const MyMemoryDetailViewer = ({ item, onBack, onEdit, onDelete }) => {
   if (!item) return null;
@@ -20,10 +21,10 @@ const MyMemoryDetailViewer = ({ item, onBack, onEdit, onDelete }) => {
       </section>
 
       <section className="mymemory-detail-content">
-        {/* Toast UI가 생성한 HTML을 그대로 렌더 */}
+        {/* Toast UI가 생성한 HTML을 정화한 뒤 렌더 (XSS 방지) */}
         <div
           className="mymemory-detail-html"
-          dangerouslySetInnerHTML={{ __html: contentHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(contentHtml) }}
         />
       </section>
 

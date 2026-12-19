@@ -7,8 +7,21 @@ const api = axios.create({
   timeout: 15000,
 });
 
-let isRefreshing = false;
 let refreshPromise = null;
+
+/**
+ * refresh 토큰으로 access/refresh 토큰을 새로 받는다.
+ * 동시에 여러 곳에서 불러도 실제 요청은 한 번만 보낸다.
+ * (백엔드는 refresh 토큰을 한 번 쓰면 폐기하고, 폐기된 토큰이 다시 오면 탈취로 보고 전부 로그아웃시킨다)
+ */
+export const refreshSession = () => {
+  if (!refreshPromise) {
+    refreshPromise = api.get("/auth/refresh").finally(() => {
+      refreshPromise = null;
+    });
+  }
+  return refreshPromise;
+};
 
 // 인터셉터로 토큰 만료 자동 처리
 api.interceptors.response.use(
@@ -44,31 +57,8 @@ api.interceptors.response.use(
     const method = (original.method || "get").toLowerCase();
     const isWrite = ["post", "put", "patch", "delete"].includes(method);
 
-    // refresh는 한 번만 공유해서 수행
-    if (!isRefreshing) {
-      isRefreshing = true;
-      refreshPromise = api
-        .get("/auth/refresh")
-        .then((res) => {
-          console.log("Access Token 재발급 완료");
-          return res;
-        })
-        .catch((err) => {
-          console.warn("Refresh Token도 만료됨");
-          // alert("로그인 세션이 만료되었습니다. 다시 로그인해주세요.");
-          // window.location.href = "/login";
-          throw err;
-        })
-        .finally(() => {
-          isRefreshing = false;
-        });
-    }
-
-    //  refreshPromise가 혹시라도 없으면 그대로 실패 처리
-    if (!refreshPromise) return Promise.reject(error);
-
     try {
-      await refreshPromise;
+      await refreshSession();
 
       // refresh는 성공했지만, 쓰기 요청은 자동 재시도 안 함
       if (isWrite) {

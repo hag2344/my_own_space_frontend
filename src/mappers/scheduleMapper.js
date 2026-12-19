@@ -1,15 +1,42 @@
+import { addDays, toDateOnly } from "../utils/dateFormat";
+
+/**
+ * 하루종일 일정의 종료일 규칙
+ *  - 서버/폼: 포함   (12/16 하루 = 12/16 ~ 12/16)
+ *  - FullCalendar: 미포함 (12/16 하루 = 12/16 ~ 12/17)
+ * 변환은 이 파일에서만 한다.
+ */
+const toCalendarEnd = (inclusiveEnd) => addDays(toDateOnly(inclusiveEnd), 1);
+
+// FullCalendar 는 하루짜리 일정의 종료일을 비워 두기도 한다 → 시작일 하루로 본다
+const toInclusiveEnd = ({ startStr, endStr, allDay }) => {
+  if (!endStr) return startStr;
+  return allDay ? addDays(toDateOnly(endStr), -1) : endStr;
+};
+
+/**
+ * FullCalendar 에 보이는 기간(끝 미포함) → 조회 기간(양 끝 포함)
+ */
+export const mapCalendarRangeToApi = ({ startStr, endStr }) => ({
+  from: toDateOnly(startStr),
+  to: addDays(toDateOnly(endStr), -1),
+});
+
 /**
  * 서버 → FullCalendar Event 변환
  *  - 서버: startDate / endDate / allDay / color / location / description
  *  - 캘린더: start / end / allDay / backgroundColor / extendedProps
  */
 export const mapApiToCalendarEvent = (apiEvent) => {
+  const { startDate, allDay } = apiEvent;
+  const endDate = apiEvent.endDate || startDate;
+
   return {
     id: apiEvent.id,
     title: apiEvent.title,
-    start: apiEvent.startDate, // "2025-02-12" or "2025-02-12T14:30"
-    end: apiEvent.endDate || apiEvent.startDate,
-    allDay: apiEvent.allDay,
+    start: allDay ? toDateOnly(startDate) : startDate, // "2025-02-12" or "2025-02-12T14:30"
+    end: allDay ? toCalendarEnd(endDate) : endDate,
+    allDay,
     backgroundColor: apiEvent.color,
     borderColor: apiEvent.color,
     extendedProps: {
@@ -26,7 +53,7 @@ export const mapCalendarEventToApi = (calendarEvent) => {
   return {
     title: calendarEvent.title,
     startDate: calendarEvent.startStr,
-    endDate: calendarEvent.endStr || calendarEvent.startStr,
+    endDate: toInclusiveEnd(calendarEvent),
     allDay: calendarEvent.allDay,
     color: calendarEvent.backgroundColor,
     location: calendarEvent.extendedProps?.location || "",
@@ -38,20 +65,10 @@ export const mapCalendarEventToApi = (calendarEvent) => {
  * 새 일정 등록, 수정 Form → 서버로 보낼 DTO 변환
  */
 export const mapFormToApi = (form) => {
-  let start = form.startDate;
-  let end = form.endDate;
-
-  // allDay라면 +1 day
-  if (form.allDay) {
-    const endObj = new Date(end);
-    endObj.setDate(endObj.getDate() + 1);
-    end = endObj.toISOString().split("T")[0];
-  }
-
   return {
     title: form.title,
-    startDate: start,
-    endDate: end,
+    startDate: form.startDate,
+    endDate: form.endDate || form.startDate,
     allDay: form.allDay,
     color: form.color,
     location: form.location,
@@ -63,20 +80,11 @@ export const mapFormToApi = (form) => {
  * FullCalendar Event → Form으로 보낼 DTO 변환
  */
 export const mapCalendarEventToForm = (calendarEvent) => {
-  let start = calendarEvent.startStr;
-  let end = calendarEvent.endStr || calendarEvent.startStr;
-  // allDay면 endDate - 1 해서 원래 선택 날짜로 복구
-  if (calendarEvent.allDay && end) {
-    const endObj = new Date(end);
-    endObj.setDate(endObj.getDate() - 1);
-    end = endObj.toISOString().split("T")[0];
-  }
-
   return {
     id: calendarEvent.id,
     title: calendarEvent.title,
-    startDate: start,
-    endDate: end,
+    startDate: calendarEvent.startStr,
+    endDate: toInclusiveEnd(calendarEvent),
     allDay: calendarEvent.allDay,
     color: calendarEvent.backgroundColor,
     location: calendarEvent.extendedProps?.location || "",

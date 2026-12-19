@@ -18,11 +18,7 @@ describe("MyMemoryDetailViewer", () => {
     expect(screen.getByText("예뻤다").tagName).toBe("STRONG");
   });
 
-  /**
-   * TDD 대기 (fix/xss-upload): 지금은 contentHtml을 정화 없이 dangerouslySetInnerHTML로 넣는다.
-   * DOMPurify 적용 후 skip을 지우고 RED → GREEN.
-   */
-  it.skip("본문 HTML의 스크립트성 속성/태그를 제거한다 (XSS 방지)", () => {
+  it("본문 HTML의 스크립트성 속성/태그를 제거한다 (XSS 방지)", () => {
     const { container } = render(
       <MyMemoryDetailViewer
         item={item(
@@ -34,5 +30,13 @@ describe("MyMemoryDetailViewer", () => {
     expect(container.querySelector("img")?.getAttribute("onerror")).toBeNull();
     expect(container.querySelector("a")?.getAttribute("href") ?? "").not.toMatch(/^javascript:/i);
     expect(container.querySelector("script")).toBeNull();
+  });
+
+  it("외부 링크는 새 창에서 열리더라도 원래 페이지에 접근하지 못하게 rel=noopener 를 붙인다", () => {
+    const { container } = render(
+      <MyMemoryDetailViewer item={item('<a href="https://example.com" target="_blank">e</a>')} />
+    );
+
+    expect(container.querySelector("a").getAttribute("rel")).toMatch(/noopener/);
   });
 });

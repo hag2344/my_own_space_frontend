@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   mapApiToCalendarEvent,
+  mapCalendarEventToApi,
   mapCalendarEventToForm,
   mapFormToApi,
 } from "./scheduleMapper";
@@ -22,13 +23,7 @@ describe("scheduleMapper", () => {
       expect(api.endDate).toBe("2026-12-16T10:00");
     });
 
-    /**
-     * 현재 동작 기록(characterization):
-     * 하루종일 일정은 FullCalendar 규칙(종료일 미포함)에 맞추려고 종료일에 +1일을 해서 보낸다.
-     * 그런데 백엔드는 이 값을 "포함" 종료일로 보고 23:59를 붙여 저장 → DB상 하루 더 긴 일정이 된다.
-     * (홈 화면 '오늘 일정'에 어제 하루종일 일정이 보이는 원인. 개선 시 이 테스트를 새 규칙으로 바꾼다)
-     */
-    it("하루종일 일정은 종료일에 +1일을 해서 보낸다 (현재 동작)", () => {
+    it("하루종일 일정은 고른 종료일을 그대로 보낸다 (API 종료일은 포함)", () => {
       const api = mapFormToApi({
         title: "휴가",
         startDate: "2026-12-16",
@@ -37,13 +32,41 @@ describe("scheduleMapper", () => {
       });
 
       expect(api.startDate).toBe("2026-12-16");
-      expect(api.endDate).toBe("2026-12-17");
+      expect(api.endDate).toBe("2026-12-16");
     });
 
-    it("월말 하루종일 일정도 다음 달로 올바르게 넘어간다", () => {
+    it("하루종일 일정의 종료일을 비우면 시작일 하루로 보낸다", () => {
       expect(
-        mapFormToApi({ startDate: "2026-12-31", endDate: "2026-12-31", allDay: true }).endDate
-      ).toBe("2027-01-01");
+        mapFormToApi({ startDate: "2026-12-16", endDate: "", allDay: true }).endDate
+      ).toBe("2026-12-16");
+    });
+  });
+
+  describe("mapCalendarEventToApi (드래그/리사이즈 → 서버)", () => {
+    it("하루종일 일정은 캘린더의 미포함 종료일을 포함 종료일로 바꾼다", () => {
+      const api = mapCalendarEventToApi({
+        startStr: "2026-12-30",
+        endStr: "2027-01-01",
+        allDay: true,
+      });
+      expect(api).toMatchObject({ startDate: "2026-12-30", endDate: "2026-12-31" });
+    });
+
+    it("캘린더에 종료일이 없으면 시작일 하루로 보낸다", () => {
+      const api = mapCalendarEventToApi({ startStr: "2026-12-16", endStr: "", allDay: true });
+      expect(api.endDate).toBe("2026-12-16");
+    });
+
+    it("시간 일정은 그대로 보낸다", () => {
+      const api = mapCalendarEventToApi({
+        startStr: "2026-12-16T09:00:00",
+        endStr: "2026-12-16T10:00:00",
+        allDay: false,
+      });
+      expect(api).toMatchObject({
+        startDate: "2026-12-16T09:00:00",
+        endDate: "2026-12-16T10:00:00",
+      });
     });
   });
 
@@ -61,9 +84,23 @@ describe("scheduleMapper", () => {
 
       expect(form.endDate).toBe("2026-12-16");
     });
+
+    it("종료일이 없는 하루종일 일정은 시작일을 종료일로 보여준다", () => {
+      const form = mapCalendarEventToForm({ startStr: "2026-12-16", endStr: "", allDay: true });
+      expect(form.endDate).toBe("2026-12-16");
+    });
   });
 
   describe("mapApiToCalendarEvent (서버 → 캘린더)", () => {
+    it("하루종일 일정은 포함 종료일에 +1일 해서 캘린더 규칙(미포함)에 맞춘다", () => {
+      const ev = mapApiToCalendarEvent({
+        startDate: "2026-12-31",
+        endDate: "2026-12-31",
+        allDay: true,
+      });
+      expect(ev).toMatchObject({ start: "2026-12-31", end: "2027-01-01" });
+    });
+
     it("종료일이 없으면 시작일로 채우고 색상과 부가정보를 매핑한다", () => {
       const ev = mapApiToCalendarEvent({
         id: 1,

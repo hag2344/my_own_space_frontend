@@ -1,5 +1,13 @@
 /* 날짜 포맷 변환 유틸 */
-const toDateOnly = (str) => str?.split("T")[0] || "";
+export const toDateOnly = (str) => str?.split("T")[0] || "";
+
+/* "YYYY-MM-DD" 에 일수를 더한다 (UTC 로 계산해 실행 환경의 시간대에 영향받지 않음) */
+export const addDays = (dateStr, days) => {
+  const date = new Date(`${dateStr}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+};
+
 export const toDateTime = (date, time = "08:00") => `${date}T${time}`;
 
 /* 일정: 하루종일 toggle 처리 */

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useRef, useState, useCallback, useMemo } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
@@ -12,6 +12,7 @@ import {
   mapApiToCalendarEvent,
   mapCalendarEventToApi,
   mapCalendarEventToForm,
+  mapCalendarRangeToApi,
 } from "../../mappers/scheduleMapper";
 import "./Schedule.css";
 
@@ -30,10 +31,18 @@ const Schedule = () => {
     []
   );
 
-  // 일정 전체 조회
+  const rangeRef = useRef(null); // 지금 달력에 보이는 기간 { from, to }
+  const lastRequestRef = useRef(0);
+
+  // 달력에 보이는 기간의 일정 조회
   const fetchSchedule = useCallback(async () => {
+    if (!rangeRef.current) return;
+    const requestId = ++lastRequestRef.current;
+
     try {
-      const res = await scheduleApi.select();
+      const res = await scheduleApi.select(rangeRef.current);
+      // 달을 빠르게 넘기면 이전 달 응답이 늦게 올 수 있다 → 마지막 요청의 응답만 반영
+      if (requestId !== lastRequestRef.current) return;
 
       if (!res.data.success) {
         console.error("일정 조회 실패:", res.data.message);
@@ -46,9 +55,14 @@ const Schedule = () => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchSchedule();
-  }, [fetchSchedule]);
+  // 처음 표시될 때와 달/주/일을 넘길 때마다 FullCalendar 가 호출
+  const handleDatesSet = useCallback(
+    (info) => {
+      rangeRef.current = mapCalendarRangeToApi(info);
+      fetchSchedule();
+    },
+    [fetchSchedule]
+  );
 
   // 날짜 클릭 → 새 일정 추가 (기본: 하루종일)
   const handleDateClick = (info) => {
@@ -166,6 +180,7 @@ const Schedule = () => {
         locale={"ko"}
         timeZone="Asia/Seoul"
         events={events}
+        datesSet={handleDatesSet}
         headerToolbar={headerToolbar}
         dateClick={handleDateClick}
         eventClick={handleEventClick}

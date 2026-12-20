@@ -41,7 +41,7 @@ const Aside = ({ onNavigate }) => {
       <ul className="aside_list">
         <li className="menu_profile">
           <img
-            src={user.profileImage || "/myownspace.png"}
+            src={user.profileImage || "/myownspace.jpg"}
             alt="프로필 이미지"
           />
           <div className="project_name">

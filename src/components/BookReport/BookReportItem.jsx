@@ -15,7 +15,7 @@ const BookReportItem = ({
   return (
     <div className="bookreport-item-card" onClick={onClick}>
       <div className="bookreport-item-thumb">
-        <img src={thumbnailUrl || "/myownspace.png"} alt={bookName} />
+        <img src={thumbnailUrl || "/myownspace.jpg"} alt={bookName} />
       </div>
 
       <div className="bookreport-item-body">

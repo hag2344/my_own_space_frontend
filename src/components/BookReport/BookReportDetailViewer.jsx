@@ -26,7 +26,7 @@ const BookReportDetailViewer = ({ item, onBack, onEdit, onDelete }) => {
       <section className="bookreport-detail-header">
         {/* 표지 이미지 영역 */}
         <div className={"bookreport-detail-image"}>
-          <img src={thumbnailUrl || "/myownspace.png"} alt="책 표지" />
+          <img src={thumbnailUrl || "/myownspace.jpg"} alt="책 표지" />
         </div>
 
         {/* 오른쪽 도서 정보 */}

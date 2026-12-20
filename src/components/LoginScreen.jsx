@@ -28,7 +28,7 @@ const LoginScreen = () => {
       <h2>나만의 공간</h2>
       <div className="LoginScreen">
         <section className="left_section">
-          <img src="/loginBackground.png" />
+          <img src="/loginBackground.jpg" />
         </section>
         <section className="right_section">
           <h4>- Login -</h4>

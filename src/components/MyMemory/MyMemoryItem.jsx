@@ -23,7 +23,7 @@ const MyMemoryItem = ({
   return (
     <div className="mymemory-item-card" onClick={onClick}>
       <div className="mymemory-item-thumb">
-        <img src={thumbnailUrl || "/myownspace.png"} alt={title} />
+        <img src={thumbnailUrl || "/myownspace.jpg"} alt={title} />
       </div>
 
       <div className="mymemory-item-body">

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Editor } from "@toast-ui/react-editor";
 import { myMemoryApi, unwrapResponse } from "../../api/mymemoryApi";
 import Button from "../common/Button";
+import "@toast-ui/editor/dist/toastui-editor.css";
 import "./MyMemoryEditor.css";
 import AutoResizeTextarea from "../common/AutoResizeTextarea";
 

@@ -1,8 +1,11 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
-import BookReport from "../pages/BookReport/BookReport";
-import BookReportDetail from "../pages/BookReport/BookReportDetail";
-import BookReportModify from "../pages/BookReport/BookReportModify";
-import BookReportNew from "../pages/BookReport/BookReportNew";
+
+// 화면을 열 때 그 화면의 파일만 내려받는다
+const BookReport = lazy(() => import("../pages/BookReport/BookReport"));
+const BookReportDetail = lazy(() => import("../pages/BookReport/BookReportDetail"));
+const BookReportModify = lazy(() => import("../pages/BookReport/BookReportModify"));
+const BookReportNew = lazy(() => import("../pages/BookReport/BookReportNew"));
 
 export const BookReportRoutes = (
   <>

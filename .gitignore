@@ -7,8 +7,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .pnpm-debug.log*
-# package-lock.json(협업 시에는 주석 처리)
-package-lock.json 
 
 # =========================
 # Build / Dist

@@ -2,7 +2,7 @@ import Header from "../components/common/Header";
 import Aside from "../components/common/Aside";
 import Button from "../components/common/Button";
 import { Outlet, useLocation } from "react-router-dom";
-import { useState, useEffect, useCallback } from "react";
+import { Suspense, useState, useEffect, useCallback } from "react";
 import { routeMeta } from "../config/menuConfig";
 import "../index.css";
 import "./MainLayout.css";
@@ -64,7 +64,10 @@ const MainLayout = () => {
       />
       <Header title={title} subTitle={subTitle} />
       <main className="Main" id="main-scroll">
-        <Outlet />
+        {/* 화면 파일을 받는 동안에도 메뉴와 상단은 그대로 보인다 */}
+        <Suspense fallback={<p role="status">불러오는 중...</p>}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <div className="overlay" onClick={closeIfOverlay} />

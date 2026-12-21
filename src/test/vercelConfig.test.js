@@ -9,6 +9,13 @@ const cacheOf = (path) =>
     .flatMap((h) => h.headers)
     .filter((h) => h.key === "Cache-Control")
     .map((h) => h.value);
+const headersOf = (path) =>
+  Object.fromEntries(
+    config.headers
+      .filter((h) => matches(h.source, path))
+      .flatMap((h) => h.headers)
+      .map((h) => [h.key, h.value])
+  );
 const rewriteOf = (path) =>
   config.rewrites.find((r) => matches(r.source, path))?.destination;
 
@@ -24,6 +31,31 @@ describe("vercel.json", () => {
     expect(rewriteOf("/mymemory/3/modify")).toBe("/");
     expect(rewriteOf("/api/schedule")).toContain("onrender.com");
     expect(rewriteOf("/api/keep-alive-vercel")).toBe("/api/keep-alive-vercel");
+  });
+
+  it("모든 주소에 보안 헤더를 붙인다", () => {
+    for (const path of ["/", "/schedule", "/assets/index-abc123.js"]) {
+      const headers = headersOf(path);
+      expect(headers["X-Content-Type-Options"]).toBe("nosniff");
+      expect(headers["X-Frame-Options"]).toBe("DENY");
+      expect(headers["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
+      expect(headers["Permissions-Policy"]).toContain("camera=()");
+      expect(headers["Content-Security-Policy"]).toBeTruthy();
+    }
+  });
+
+  it("CSP: 스크립트는 우리 서버 파일만, 다른 사이트에 끼워 넣기는 금지", () => {
+    const csp = Object.fromEntries(
+      (headersOf("/")["Content-Security-Policy"] ?? "").split("; ").map((d) => {
+        const [name, ...values] = d.split(" ");
+        return [name, values.join(" ")];
+      })
+    );
+    expect(csp["default-src"]).toBe("'self'");
+    expect(csp["script-src"]).toBe("'self'");
+    expect(csp["object-src"]).toBe("'none'");
+    expect(csp["base-uri"]).toBe("'none'");
+    expect(csp["frame-ancestors"]).toBe("'none'");
   });
 
   it("없는 /assets 파일에 index.html 을 주지 않는다 (HTML 이 JS 로 장기 캐시되는 것 방지)", () => {

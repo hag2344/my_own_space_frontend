@@ -41,8 +41,17 @@
   height: 100%;
 }
 
-.LoginScreen .right_section > a > img {
+.LoginScreen .kakao_login {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.LoginScreen .kakao_login img {
+  display: block;
   width: 100%;
+  transition: filter 0.1s ease;
 }
 
 .LoginScreen .right_section h4 {
@@ -50,11 +59,7 @@
   margin: 10px;
 }
 
-.LoginScreen .right_section a img {
-  transition: filter 0.1s ease;
-}
-
-.LoginScreen .right_section a:hover img {
+.LoginScreen .kakao_login:hover img {
   filter: brightness(0.96);
 }
 

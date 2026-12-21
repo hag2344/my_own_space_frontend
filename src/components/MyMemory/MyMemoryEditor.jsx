@@ -171,6 +171,7 @@ const MyMemoryEditor = ({
           initialEditType="wysiwyg"
           useCommandShortcut={true}
           hideModeSwitch={true}
+          usageStatistics={false} // 에디터 제작사(Google Analytics)로 접속 정보를 보내지 않음
           hooks={{
             addImageBlobHook: handleAddImageBlob,
           }}

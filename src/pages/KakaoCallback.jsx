@@ -7,7 +7,9 @@ const KakaoCallback = () => {
 
   useEffect(() => {
     const run = async () => {
-      const code = new URL(window.location.href).searchParams.get("code");
+      const query = new URL(window.location.href).searchParams;
+      const code = query.get("code");
+      const state = query.get("state");
 
       // code 없으면 로그인 페이지로 이동
       if (!code) {
@@ -16,8 +18,8 @@ const KakaoCallback = () => {
       }
 
       try {
-        // 백엔드에서 HttpOnly 쿠키(token)가 자동 저장됨
-        const res = await api.get("/auth/kakao", { params: { code } });
+        // 서버가 state 를 확인한 뒤 HttpOnly 쿠키(token)를 내려준다
+        const res = await api.get("/auth/kakao", { params: { code, state } });
 
         if (!res.data.success) {
           alert(res.data.message);
@@ -28,7 +30,7 @@ const KakaoCallback = () => {
         navigate("/", { replace: true });
       } catch (err) {
         console.error("카카오 로그인 오류:", err);
-        alert("로그인 실패");
+        alert(err.response?.data?.message || "로그인 실패");
         navigate("/login", { replace: true });
       }
     };

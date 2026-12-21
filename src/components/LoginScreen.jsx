@@ -1,14 +1,9 @@
-import { Link } from "react-router-dom";
 import "./LoginScreen.css";
 import api from "../api/axios";
+import { createKakaoLoginUrl } from "../utils/kakaoLogin";
 import { useEffect, useState } from "react";
 
 const LoginScreen = () => {
-  const REST_API_KEY = import.meta.env.VITE_KAKAO_REST_API_KEY;
-  const REDIRECT_URI = import.meta.env.VITE_KAKAO_REDIRECT_URI;
-
-  const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}&response_type=code`;
-
   const [serverState, setServerState] = useState("OFF");
 
   useEffect(() => {
@@ -32,9 +27,13 @@ const LoginScreen = () => {
         </section>
         <section className="right_section">
           <h4>- Login -</h4>
-          <a href={kakaoAuthUrl}>
+          <button
+            type="button"
+            className="kakao_login"
+            onClick={() => window.location.assign(createKakaoLoginUrl())}
+          >
             <img src="/kakao_login_medium_wide.png" alt="카카오 로그인" />
-          </a>
+          </button>
         </section>
       </div>
       <div className="server_on_off">

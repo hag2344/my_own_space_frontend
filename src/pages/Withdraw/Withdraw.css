@@ -31,6 +31,16 @@
   margin-top: 24px;
 }
 
+.Withdraw .withdraw_cancel {
+  background: white;
+  color: #333;
+  border: 1px solid #696969;
+}
+
+.Withdraw .withdraw_cancel:hover {
+  background: #f0f0f0;
+}
+
 .Withdraw button:disabled {
   background: #d9d9d9;
   color: #6b6b6b;

@@ -33,6 +33,15 @@ describe("createKakaoLoginUrl (로그인 CSRF 방지용 state)", () => {
     expect(cookies[0]).toContain("SameSite=Lax");
   });
 
+  it("탈퇴 확인용 주소는 state 로 구분하고, 카카오에 다시 로그인하게 한다", () => {
+    const params = new URL(createKakaoLoginUrl({ withdraw: true })).searchParams;
+
+    expect(params.get("state")).toMatch(/^withdraw\.[0-9a-f]{32}$/);
+    expect(cookies[0]).toContain(`oauth_state=${params.get("state")};`);
+    expect(params.get("prompt")).toBe("login");
+    expect(new URL(createKakaoLoginUrl()).searchParams.has("prompt")).toBe(false);
+  });
+
   it("로그인할 때마다 새 state 를 쓴다", () => {
     const stateOf = (url) => new URL(url).searchParams.get("state");
     expect(stateOf(createKakaoLoginUrl())).not.toBe(stateOf(createKakaoLoginUrl()));

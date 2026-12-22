@@ -13,6 +13,7 @@ import {
   MyMemoryRoutes,
   BookReportRoutes,
   MyMovieListRoutes,
+  WithdrawRoutes,
 } from "./routes";
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
             {MyMemoryRoutes}
             {BookReportRoutes}
             {MyMovieListRoutes}
+            {WithdrawRoutes}
           </Route>
         </Route>
 

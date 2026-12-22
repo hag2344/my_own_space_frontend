@@ -81,7 +81,12 @@
 
 .Aside .menu_logout {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+.Aside .withdraw_link a {
+  font-size: 0.8rem;
+  color: #6b6b6b;
 }
 .logout {
   cursor: pointer;

@@ -59,6 +59,7 @@ function headerText(metaData) {
       title: metaData.bookreport.title,
       subTitle: metaData.bookreport.subTitle,
     },
+    { path: "/withdraw", title: "회원 탈퇴", subTitle: "delete account" },
     // {
     //   path: metaData.mymovielist.path,
     //   title: metaData.mymovielist.title,

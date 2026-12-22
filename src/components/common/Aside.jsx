@@ -72,6 +72,9 @@ const Aside = ({ onNavigate }) => {
           <div className="logout">
             <a onClick={handleLogout}>- Logout -</a>
           </div>
+          <div className="withdraw_link">
+            <MenuItem path="/withdraw" title="회원 탈퇴" onNavigate={onNavigate} />
+          </div>
         </li>
       </ul>
     </aside>

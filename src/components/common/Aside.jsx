@@ -3,6 +3,7 @@ import { menuMetaData } from "../../config/menuConfig";
 import MenuItem from "./MenuItem";
 import api from "../../api/axios";
 import { useEffect, useState } from "react";
+import { PATHS } from "../../config/paths";
 
 const Aside = ({ onNavigate }) => {
   const [user, setUser] = useState({ nickname: "", profileImage: "" });
@@ -29,7 +30,7 @@ const Aside = ({ onNavigate }) => {
       if (res.data?.success) {
         alert("로그아웃 되었습니다.");
         // 로그인 페이지로 이동
-        window.location.href = "/login";
+        window.location.href = PATHS.login;
       }
     } catch (err) {
       console.error("Logout failed:", err);
@@ -73,7 +74,7 @@ const Aside = ({ onNavigate }) => {
             <a onClick={handleLogout}>- Logout -</a>
           </div>
           <div className="withdraw_link">
-            <MenuItem path="/withdraw" title="회원 탈퇴" onNavigate={onNavigate} />
+            <MenuItem path={PATHS.withdraw} title="회원 탈퇴" onNavigate={onNavigate} />
           </div>
         </li>
       </ul>

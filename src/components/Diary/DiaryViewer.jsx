@@ -13,6 +13,7 @@ import { diaryApi } from "../../api/diaryApi";
 import usePagedList from "../../hooks/usePagedList";
 import useListQueryParams from "../../hooks/useListQueryParams";
 import useScrollToTopOnChange from "../../hooks/useScrollToTopOnChange";
+import { PATHS } from "../../config/paths";
 
 const PAGE_SIZE = 10;
 
@@ -96,14 +97,14 @@ const DiaryViewer = () => {
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         onSearch={onSearch}
-        onClick={() => navigate("/diary/new")}
+        onClick={() => navigate(`${PATHS.diary}/new`)}
       />
       <div className="diary-item-list">
         {items.map((item) => (
           <DiaryItem
             key={item.id}
             {...item}
-            onClick={() => navigate(`/diary/${item.id}`)}
+            onClick={() => navigate(`${PATHS.diary}/${item.id}`)}
           />
         ))}
       </div>

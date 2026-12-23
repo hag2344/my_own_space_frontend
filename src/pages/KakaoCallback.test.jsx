@@ -12,9 +12,9 @@ const open = (search) => {
     <MemoryRouter initialEntries={["/oauth/kakao"]}>
       <Routes>
         <Route path="/oauth/kakao" element={<KakaoCallback />} />
-        <Route path="/" element={<p>홈 화면</p>} />
+        <Route path="/me" element={<p>홈 화면</p>} />
         <Route path="/login" element={<p>로그인 화면</p>} />
-        <Route path="/withdraw" element={<p>탈퇴 화면</p>} />
+        <Route path="/me/withdraw" element={<p>탈퇴 화면</p>} />
       </Routes>
     </MemoryRouter>
   );

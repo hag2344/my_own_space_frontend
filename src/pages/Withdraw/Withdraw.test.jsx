@@ -31,7 +31,7 @@ describe("회원 탈퇴 화면", () => {
 
   it("메뉴에서 탈퇴 화면으로 갈 수 있고, 되돌릴 수 없다고 알린다", async () => {
     server.use(http.get("/api/schedule", () => ok([])));
-    const user = await open("/schedule");
+    const user = await open("/me/schedule");
 
     await user.click(await screen.findByRole("link", { name: "회원 탈퇴" }));
 
@@ -39,7 +39,7 @@ describe("회원 탈퇴 화면", () => {
   });
 
   it("어느 계정을 탈퇴하는지 닉네임을 보여준다", async () => {
-    await open("/withdraw");
+    await open("/me/withdraw");
 
     expect(
       await screen.findByRole("heading", { name: "tester 님의 계정을 탈퇴합니다" }, { timeout: 4000 })
@@ -49,7 +49,7 @@ describe("회원 탈퇴 화면", () => {
   it("닉네임을 불러오지 못해도 탈퇴할 수 있다", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     server.use(http.get("/api/user/me", () => fail(500)));
-    await open("/withdraw");
+    await open("/me/withdraw");
 
     expect(
       await screen.findByRole("heading", { name: "계정을 탈퇴합니다" }, { timeout: 4000 })
@@ -58,7 +58,7 @@ describe("회원 탈퇴 화면", () => {
   });
 
   it("문구를 정확히 입력해야 카카오 확인으로 넘어갈 수 있다", async () => {
-    const user = await open("/withdraw");
+    const user = await open("/me/withdraw");
 
     expect(await screen.findByText(/되돌릴 수 없습니다/, {}, { timeout: 4000 })).toBeInTheDocument();
     expect(await button()).toBeDisabled();

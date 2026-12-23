@@ -24,7 +24,7 @@ describe("vercel.json", () => {
     expect(cacheOf("/assets/index-abc123.js")).toEqual(["public, max-age=31536000, immutable"]);
     expect(cacheOf("/")).toEqual(["no-cache"]);
     expect(cacheOf("/schedule")).toEqual(["no-cache"]);
-    expect(cacheOf("/favicon.png")).toEqual(["no-cache"]);
+    expect(cacheOf("/favicon.svg")).toEqual(["no-cache"]);
   });
 
   it("화면 주소는 index.html 로, API 는 백엔드로 보낸다", () => {

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { myMemoryApi, unwrapResponse } from "../api/mymemoryApi";
+import { PATHS } from "../config/paths";
 
 const useMyMemory = (id) => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const useMyMemory = (id) => {
       const status = e?.response?.status;
       if (status === 404) {
         alert("조회 실패: 로그인 필요/권한 없음/데이터 없음");
-        navigate("/mymemory", { replace: true });
+        navigate(PATHS.mymemory, { replace: true });
         return;
       }
     } finally {

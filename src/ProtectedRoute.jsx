@@ -2,6 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 import api, { refreshSession } from "./api/axios";
 import ServerWait from "./components/common/ServerWait";
+import { PATHS } from "./config/paths";
 
 const MAX_TRIES = 4; // 처음 확인 1번 + 자동 재시도 3번
 const RETRY_DELAY = 3000;
@@ -70,7 +71,7 @@ const ProtectedRoute = () => {
   const retry = useCallback(() => setStatus("checking"), []);
 
   if (status === "in") return <Outlet />;
-  if (status === "out") return <Navigate to="/login" replace />;
+  if (status === "out") return <Navigate to={PATHS.login} replace />;
 
   return <ServerWait failed={status === "down"} onRetry={retry} />;
 };

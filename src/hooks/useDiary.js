@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { diaryApi } from "../api/diaryApi";
+import { PATHS } from "../config/paths";
 
 /**
  * 단건 일기 조회 훅
@@ -35,7 +36,7 @@ const useDiary = (id) => {
       // 상태코드별 UX (필요 없으면 아래 블럭 삭제/수정)
       if (status === 404) {
         alert("조회 실패: 로그인 필요/권한 없음/데이터 없음");
-        navigate("/diary", { replace: true });
+        navigate(PATHS.diary, { replace: true });
         return;
       }
     } finally {

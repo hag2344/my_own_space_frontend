@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import { isWithdrawState } from "../utils/kakaoLogin";
+import { PATHS } from "../config/paths";
 
 const WITHDRAW_TIMEOUT = 40000; // 카카오 확인과 삭제까지 기다리는 시간
 
 const login = async ({ code, state, navigate }) => {
   // code 없으면 로그인 페이지로 이동
   if (!code) {
-    navigate("/login", { replace: true });
+    navigate(PATHS.login, { replace: true });
     return;
   }
 
@@ -18,22 +19,22 @@ const login = async ({ code, state, navigate }) => {
 
     if (!res.data.success) {
       alert(res.data.message);
-      navigate("/login", { replace: true });
+      navigate(PATHS.login, { replace: true });
       return;
     }
 
-    navigate("/", { replace: true });
+    navigate(PATHS.me, { replace: true });
   } catch (err) {
     console.error("카카오 로그인 오류:", err);
     alert(err.response?.data?.message || "로그인 실패");
-    navigate("/login", { replace: true });
+    navigate(PATHS.login, { replace: true });
   }
 };
 
 const withdraw = async ({ code, state, navigate }) => {
   // 카카오 화면에서 취소한 경우
   if (!code) {
-    navigate("/withdraw", { replace: true });
+    navigate(PATHS.withdraw, { replace: true });
     return;
   }
 
@@ -48,23 +49,23 @@ const withdraw = async ({ code, state, navigate }) => {
     );
 
     alert("탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다.");
-    navigate("/login", { replace: true });
+    navigate(PATHS.login, { replace: true });
   } catch (err) {
     console.error("회원 탈퇴 오류:", err);
     const message = err.response?.data?.message;
 
     if (err.response?.status === 401) {
       alert("로그인이 만료되었습니다. 다시 로그인한 뒤 탈퇴해 주세요.");
-      navigate("/login", { replace: true });
+      navigate(PATHS.login, { replace: true });
     } else if (message) {
       alert(message);
-      navigate("/withdraw", { replace: true });
+      navigate(PATHS.withdraw, { replace: true });
     } else {
       // 서버의 답을 받지 못했으므로 탈퇴됐는지 알 수 없다
       alert(
         "탈퇴 결과를 확인하지 못했습니다. 글이 그대로 보이면 탈퇴되지 않은 것이니 다시 시도해 주세요."
       );
-      navigate("/", { replace: true });
+      navigate(PATHS.me, { replace: true });
     }
   }
 };

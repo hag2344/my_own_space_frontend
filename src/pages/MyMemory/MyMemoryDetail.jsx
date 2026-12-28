@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import MyMemoryDetailViewer from "../../components/MyMemory/MyMemoryDetailViewer";
 import useMyMemory from "../../hooks/useMyMemory";
 import { myMemoryApi } from "../../api/mymemoryApi";
+import { PATHS } from "../../config/paths";
 
 const MyMemoryDetail = () => {
   const { id } = useParams();
@@ -23,7 +24,7 @@ const MyMemoryDetail = () => {
         alert(res.data?.message || "삭제 실패");
         return;
       }
-      navigate("/mymemory", { replace: true });
+      navigate(PATHS.mymemory, { replace: true });
     } catch (err) {
       console.error("추억 삭제 실패:", err);
       alert("서버 오류로 삭제 실패");
@@ -35,7 +36,7 @@ const MyMemoryDetail = () => {
       <MyMemoryDetailViewer
         item={data}
         onBack={() => navigate(-1)}
-        onEdit={() => navigate(`/mymemory/${id}/modify`, { state: data })}
+        onEdit={() => navigate(`${PATHS.mymemory}/${id}/modify`, { state: data })}
         onDelete={handleDelete}
       />
     </div>

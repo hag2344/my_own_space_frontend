@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 import { createKakaoLoginUrl } from "../../utils/kakaoLogin";
+import { PATHS } from "../../config/paths";
 
 const CONFIRM_TEXT = "탈퇴합니다";
 
@@ -60,7 +61,7 @@ const Withdraw = () => {
         <button
           type="button"
           className="Button withdraw_cancel"
-          onClick={() => navigate("/")}
+          onClick={() => navigate(PATHS.me)}
         >
           취소
         </button>

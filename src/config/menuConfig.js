@@ -1,32 +1,34 @@
+import { PATHS } from "./paths";
+
 export const menuMetaData = {
   home: {
-    path: "/",
+    path: PATHS.me,
     webTitle: "나만의 공간",
     title: "홈",
     subTitle: "my own space",
   },
   schedule: {
-    path: "/schedule",
+    path: PATHS.schedule,
     title: "일정 관리",
     subTitle: "schedule management",
   },
   diary: {
-    path: "/diary",
+    path: PATHS.diary,
     title: "일기",
     subTitle: "diary",
   },
   mymemory: {
-    path: "/mymemory",
+    path: PATHS.mymemory,
     title: "내 추억",
     subTitle: "my memory",
   },
   bookreport: {
-    path: "/bookreport",
+    path: PATHS.bookreport,
     title: "독서 기록",
     subTitle: "reading records",
   },
   // mymovielist: {
-  //   path: "/mymovielist",
+  //   path: PATHS.mymovielist,
   //   title: "나의 영화 목록",
   //   subTitle: "my movie list",
   // },
@@ -59,7 +61,7 @@ function headerText(metaData) {
       title: metaData.bookreport.title,
       subTitle: metaData.bookreport.subTitle,
     },
-    { path: "/withdraw", title: "회원 탈퇴", subTitle: "delete account" },
+    { path: PATHS.withdraw, title: "회원 탈퇴", subTitle: "delete account" },
     // {
     //   path: metaData.mymovielist.path,
     //   title: metaData.mymovielist.title,

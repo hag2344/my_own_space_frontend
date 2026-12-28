@@ -13,6 +13,7 @@ import { bookReportApi, unwrapPageResponse } from "../../api/bookreportApi";
 import usePagedList from "../../hooks/usePagedList";
 import useListQueryParams from "../../hooks/useListQueryParams";
 import useScrollToTopOnChange from "../../hooks/useScrollToTopOnChange";
+import { PATHS } from "../../config/paths";
 
 const PAGE_SIZE = 10;
 
@@ -76,7 +77,7 @@ const BookReportViewer = () => {
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         onSearch={onSearch}
-        onClick={() => navigate("/bookreport/new")}
+        onClick={() => navigate(`${PATHS.bookreport}/new`)}
       />
 
       <div className="bookreport-item-list">
@@ -84,7 +85,7 @@ const BookReportViewer = () => {
           <BookReportItem
             key={item.id}
             {...item}
-            onClick={() => navigate(`/bookreport/${item.id}`)}
+            onClick={() => navigate(`${PATHS.bookreport}/${item.id}`)}
           />
         ))}
       </div>

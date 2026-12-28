@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import DiaryDetailViewer from "../../components/Diary/DiaryDetailViewer";
 import useDiary from "../../hooks/useDiary";
 import { diaryApi } from "../../api/diaryApi";
+import { PATHS } from "../../config/paths";
 
 const DiaryDetail = () => {
   const { id } = useParams();
@@ -27,7 +28,7 @@ const DiaryDetail = () => {
         return;
       }
 
-      navigate("/diary", { replace: true });
+      navigate(PATHS.diary, { replace: true });
     } catch (err) {
       console.error("일기 삭제 실패:", err);
       alert("서버 오류로 삭제 실패");
@@ -39,7 +40,7 @@ const DiaryDetail = () => {
       <DiaryDetailViewer
         item={data}
         onBack={() => navigate(-1)}
-        onEdit={() => navigate(`/diary/${id}/modify`, { state: data })}
+        onEdit={() => navigate(`${PATHS.diary}/${id}/modify`, { state: data })}
         onDelete={handleDelete}
       />
     </div>

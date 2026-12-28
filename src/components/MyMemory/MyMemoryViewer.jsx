@@ -12,6 +12,7 @@ import { myMemoryApi, unwrapPageResponse } from "../../api/mymemoryApi";
 import usePagedList from "../../hooks/usePagedList";
 import useListQueryParams from "../../hooks/useListQueryParams";
 import useScrollToTopOnChange from "../../hooks/useScrollToTopOnChange";
+import { PATHS } from "../../config/paths";
 
 const PAGE_SIZE = 10;
 
@@ -83,7 +84,7 @@ const MyMemoryViewer = () => {
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         onSearch={onSearch}
-        onClick={() => navigate("/mymemory/new")}
+        onClick={() => navigate(`${PATHS.mymemory}/new`)}
       />
 
       <div className="mymemory-item-list">
@@ -91,7 +92,7 @@ const MyMemoryViewer = () => {
           <MyMemoryItem
             key={item.id}
             {...item}
-            onClick={() => navigate(`/mymemory/${item.id}`)}
+            onClick={() => navigate(`${PATHS.mymemory}/${item.id}`)}
           />
         ))}
       </div>

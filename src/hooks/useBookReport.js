@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { bookReportApi, unwrapResponse } from "../api/bookreportApi";
+import { PATHS } from "../config/paths";
 
 const useBookReport = (id) => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const useBookReport = (id) => {
       const status = e?.response?.status;
       if (status === 404) {
         alert("조회 실패: 로그인 필요/권한 없음/데이터 없음");
-        navigate("/bookreport", { replace: true });
+        navigate(PATHS.bookreport, { replace: true });
         return;
       }
     } finally {

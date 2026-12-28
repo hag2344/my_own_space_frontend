@@ -8,6 +8,7 @@ import Button from "../common/Button";
 import HomePanelItem from "./HomePanelItem";
 
 import { homeApi } from "../../api/homeApi";
+import { PATHS } from "../../config/paths";
 
 const HomeViewer = () => {
   const navigate = useNavigate();
@@ -111,7 +112,7 @@ const HomeViewer = () => {
         <Button
           text="일정 관리로 이동"
           type="Basic"
-          onClick={() => navigate("/schedule")}
+          onClick={() => navigate(PATHS.schedule)}
         />
       </section>
 
@@ -124,7 +125,7 @@ const HomeViewer = () => {
             <Button
               text="일기 보기"
               type="Basic"
-              onClick={() => navigate(`/diary/${todayDiary.id}`)}
+              onClick={() => navigate(`${PATHS.diary}/${todayDiary.id}`)}
             />
           </>
         ) : (
@@ -133,7 +134,7 @@ const HomeViewer = () => {
             <Button
               text="오늘의 일기 쓰기"
               type="New"
-              onClick={() => navigate("/diary/new")}
+              onClick={() => navigate(`${PATHS.diary}/new`)}
             />
           </>
         )}
@@ -148,7 +149,7 @@ const HomeViewer = () => {
             <Button
               text="더보기"
               type="Basic"
-              onClick={() => navigate("/mymemory")}
+              onClick={() => navigate(PATHS.mymemory)}
             />
           </div>
 
@@ -160,9 +161,9 @@ const HomeViewer = () => {
                 <HomePanelItem
                   key={item.id}
                   {...item}
-                  onClick={() => navigate(`/mymemory/${item.id}`)}
+                  onClick={() => navigate(`${PATHS.mymemory}/${item.id}`)}
                   onKeyDown={(e) =>
-                    e.key === "Enter" && navigate(`/mymemory/${item.id}`)
+                    e.key === "Enter" && navigate(`${PATHS.mymemory}/${item.id}`)
                   }
                 />
               ))}
@@ -177,7 +178,7 @@ const HomeViewer = () => {
             <Button
               text="더보기"
               type="Basic"
-              onClick={() => navigate("/bookreport")}
+              onClick={() => navigate(PATHS.bookreport)}
             />
           </div>
 
@@ -190,9 +191,9 @@ const HomeViewer = () => {
                   key={item.id}
                   title={item.bookName}
                   {...item}
-                  onClick={() => navigate(`/bookreport/${item.id}`)}
+                  onClick={() => navigate(`${PATHS.bookreport}/${item.id}`)}
                   onKeyDown={(e) =>
-                    e.key === "Enter" && navigate(`/bookreport/${item.id}`)
+                    e.key === "Enter" && navigate(`${PATHS.bookreport}/${item.id}`)
                   }
                 />
               ))}

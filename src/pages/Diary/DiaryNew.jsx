@@ -1,6 +1,7 @@
 import DiaryEditor from "../../components/Diary/DiaryEditor";
 import { useNavigate } from "react-router-dom";
 import { diaryApi } from "../../api/diaryApi";
+import { PATHS } from "../../config/paths";
 
 const DiaryNew = () => {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ const DiaryNew = () => {
         alert(res.data.message);
         return;
       }
-      navigate(`/diary/${res.data.data.id}`, { replace: true });
+      navigate(`${PATHS.diary}/${res.data.data.id}`, { replace: true });
     } catch (err) {
       console.error("일기 저장 실패:", err);
       alert("서버 오류로 저장 실패");

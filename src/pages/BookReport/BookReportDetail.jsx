@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import BookReportDetailViewer from "../../components/BookReport/BookReportDetailViewer";
 import useBookReport from "../../hooks/useBookReport";
 import { bookReportApi } from "../../api/bookreportApi";
+import { PATHS } from "../../config/paths";
 
 const BookReportDetail = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ const BookReportDetail = () => {
         alert(res.data?.message || "삭제 실패");
         return;
       }
-      navigate("/bookreport", { replace: true });
+      navigate(PATHS.bookreport, { replace: true });
     } catch (err) {
       console.error("독서 기록 삭제 실패:", err);
       alert("서버 오류로 삭제 실패");
@@ -36,7 +37,7 @@ const BookReportDetail = () => {
       <BookReportDetailViewer
         item={data}
         onBack={() => navigate(-1)}
-        onEdit={() => navigate(`/bookreport/${id}/modify`, { state: data })}
+        onEdit={() => navigate(`${PATHS.bookreport}/${id}/modify`, { state: data })}
         onDelete={handleDelete}
       />
     </div>

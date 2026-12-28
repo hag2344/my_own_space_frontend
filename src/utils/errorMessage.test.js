@@ -12,8 +12,8 @@ const failWith = async (respond) => {
 
 describe("errorMessage", () => {
   it("서버가 알려준 이유를 우선한다", async () => {
-    const err = await failWith(() => fail(400, "테스트 계정으로는 사진을 올릴 수 없습니다."));
-    expect(errorMessage(err, "실패")).toBe("테스트 계정으로는 사진을 올릴 수 없습니다.");
+    const err = await failWith(() => fail(400, "테스트 계정은 사진을 3장까지 올릴 수 있습니다."));
+    expect(errorMessage(err, "실패")).toBe("테스트 계정은 사진을 3장까지 올릴 수 있습니다.");
   });
 
   it("서버가 답하지 않았거나 이유가 없으면 영어 오류 대신 준비한 문구를 쓴다", async () => {

@@ -31,6 +31,8 @@ const MyMemoryEditor = ({
   // Supabase signed URL에서 실제 object path 추출
   const extractPathFromSupabaseUrl = (src) => {
     if (!src) return null;
+    // 테스트 계정의 예시 그림: 저장소가 아니라 사이트(public/samples)에 있어 주소가 곧 경로다
+    if (src.startsWith("/samples/")) return src;
 
     try {
       const url = new URL(src);

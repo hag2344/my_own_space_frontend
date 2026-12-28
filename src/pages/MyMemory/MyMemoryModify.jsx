@@ -2,6 +2,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import MyMemoryEditor from "../../components/MyMemory/MyMemoryEditor";
 import useMyMemory from "../../hooks/useMyMemory";
 import { myMemoryApi, unwrapResponse } from "../../api/mymemoryApi";
+import { errorMessage } from "../../utils/errorMessage";
 
 const MyMemoryModify = () => {
   const { id } = useParams();
@@ -29,7 +30,7 @@ const MyMemoryModify = () => {
       navigate(-1);
     } catch (err) {
       console.error("추억 수정 실패:", err);
-      alert(err.message || "서버 오류로 수정 실패");
+      alert(errorMessage(err, "서버 오류로 수정 실패"));
     }
   };
 

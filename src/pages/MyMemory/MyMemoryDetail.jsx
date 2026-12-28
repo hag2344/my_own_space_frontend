@@ -3,6 +3,7 @@ import MyMemoryDetailViewer from "../../components/MyMemory/MyMemoryDetailViewer
 import useMyMemory from "../../hooks/useMyMemory";
 import { myMemoryApi } from "../../api/mymemoryApi";
 import { PATHS } from "../../config/paths";
+import { errorMessage } from "../../utils/errorMessage";
 
 const MyMemoryDetail = () => {
   const { id } = useParams();
@@ -27,7 +28,7 @@ const MyMemoryDetail = () => {
       navigate(PATHS.mymemory, { replace: true });
     } catch (err) {
       console.error("추억 삭제 실패:", err);
-      alert("서버 오류로 삭제 실패");
+      alert(errorMessage(err, "서버 오류로 삭제 실패"));
     }
   };
 

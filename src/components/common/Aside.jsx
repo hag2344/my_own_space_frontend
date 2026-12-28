@@ -4,6 +4,7 @@ import MenuItem from "./MenuItem";
 import api from "../../api/axios";
 import { useEffect, useState } from "react";
 import { PATHS } from "../../config/paths";
+import { formatDemoExpiry } from "../../utils/dateFormat";
 
 const Aside = ({ onNavigate }) => {
   const [user, setUser] = useState({ nickname: "", profileImage: "" });
@@ -53,6 +54,11 @@ const Aside = ({ onNavigate }) => {
             />
           </div>
           <div>{user.nickname ? user.nickname : "사용자"}</div>
+          {user.demoExpiresAt && (
+            <p className="demo_expiry">
+              {formatDemoExpiry(user.demoExpiresAt)}에 지워집니다
+            </p>
+          )}
         </li>
 
         <li>
@@ -73,9 +79,12 @@ const Aside = ({ onNavigate }) => {
           <div className="logout">
             <a onClick={handleLogout}>- Logout -</a>
           </div>
-          <div className="withdraw_link">
-            <MenuItem path={PATHS.withdraw} title="회원 탈퇴" onNavigate={onNavigate} />
-          </div>
+          {/* 테스트 계정은 기간이 지나면 저절로 지워진다 */}
+          {!user.demoExpiresAt && (
+            <div className="withdraw_link">
+              <MenuItem path={PATHS.withdraw} title="회원 탈퇴" onNavigate={onNavigate} />
+            </div>
+          )}
         </li>
       </ul>
     </aside>

@@ -4,20 +4,22 @@ import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 import { createKakaoLoginUrl } from "../../utils/kakaoLogin";
 import { PATHS } from "../../config/paths";
+import { formatDemoExpiry } from "../../utils/dateFormat";
 
 const CONFIRM_TEXT = "탈퇴합니다";
 
 const Withdraw = () => {
   const navigate = useNavigate();
   const [text, setText] = useState("");
-  const [nickname, setNickname] = useState("");
+  const [user, setUser] = useState({});
+  const { nickname, demoExpiresAt } = user;
   const confirmed = text.trim() === CONFIRM_TEXT;
 
   useEffect(() => {
     let active = true;
     api
       .get("/user/me")
-      .then((res) => active && setNickname(res.data.data?.nickname || ""))
+      .then((res) => active && setUser(res.data.data || {}))
       // 닉네임은 안내용이므로 불러오지 못해도 탈퇴는 할 수 있다
       .catch((err) => console.error("사용자 정보 불러오기 실패:", err));
     return () => {
@@ -31,6 +33,24 @@ const Withdraw = () => {
     // 카카오에서 본인 확인을 마치면 KakaoCallback 이 실제 탈퇴를 요청한다
     window.location.assign(createKakaoLoginUrl({ withdraw: true }));
   };
+
+  if (demoExpiresAt) {
+    return (
+      <div className="Withdraw">
+        <h3>테스트 계정은 탈퇴하지 않아도 됩니다</h3>
+        <p>{formatDemoExpiry(demoExpiresAt)}에 쓴 글과 함께 저절로 지워집니다.</p>
+        <div className="withdraw_actions">
+          <button
+            type="button"
+            className="Button withdraw_cancel"
+            onClick={() => navigate(PATHS.me)}
+          >
+            홈으로
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form className="Withdraw" onSubmit={handleSubmit}>

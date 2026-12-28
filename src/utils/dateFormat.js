@@ -148,3 +148,10 @@ export const formatKoreanDateShort = (dateStr) => {
 
   return `${year}.${month}.${day}.`;
 };
+
+/** 테스트 계정이 지워지는 시각: "12월 29일 11:30" */
+export const formatDemoExpiry = (iso) => {
+  const d = new Date(iso);
+  const time = [d.getHours(), d.getMinutes()].map((n) => String(n).padStart(2, "0")).join(":");
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${time}`;
+};

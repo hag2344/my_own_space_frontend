@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<path fill="#8c5c55" d="M0 0h1200v800H0z"/><path fill="#a5695a" d="M0 0h1200v590H0z"/>
+<g stroke="#5e2f1f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#a4502f" d="M90 60h300v320H90z"/><path fill="#5f5270" d="M118 88h244v264H118z"/><circle cx="295" cy="150" r="30" fill="#f6dcae"/><path fill="none" d="M240 88v264M118 220h244"/>
+<path fill="#b4412f" d="M640 250q0-60 60-60h560v400H640z"/><path fill="#c9563c" d="M590 330q0-44 44-44t44 44v150h560v130H590z"/><path fill="none" d="M930 190v290"/>
+<path fill="#7a3a24" d="M640 610h36v60h-36z"/>
+<ellipse cx="520" cy="712" rx="430" ry="66" fill="#d99b6c"/><ellipse cx="520" cy="708" rx="350" ry="46" fill="none" stroke="#f3dcc3"/>
+<path fill="none" stroke-width="42" d="M660 672q130 10 118-86"/><path fill="none" stroke="#eea35c" stroke-width="27" d="M660 672q130 10 118-86"/>
+<path fill="#eea35c" d="M380 690q-20-250 130-250t160 160q12 104-40 104H420q-34 0-40-14z"/>
+<path fill="#fbe9d2" d="M440 700q-26-170 58-170t70 170z"/>
+<path fill="none" d="M502 640v62M610 560q50 40 26 100M640 520l-34 16M652 556l-36 10"/>
+<path fill="#eea35c" d="M372 330l-6-118 84 52q50-16 100 0l84-52-6 118q22 130-128 130T372 330z"/>
+<path fill="#e08d8a" stroke="none" d="M388 246l2 48 36-26zM612 246l-2 48-36-26z"/>
+<path fill="none" d="M500 262v40M470 268l6 30M530 268l-6 30"/>
+<ellipse cx="445" cy="356" rx="17" ry="22" fill="#3f2a28"/><ellipse cx="555" cy="356" rx="17" ry="22" fill="#3f2a28"/>
+<circle cx="451" cy="348" r="6" fill="#fff" stroke="none"/><circle cx="561" cy="348" r="6" fill="#fff" stroke="none"/>
+<path fill="#c9563c" d="M486 386h28l-14 15z"/><path fill="none" d="M500 401q-4 24-28 18M500 401q4 24 28 18M392 384l-62-10M394 406l-60 12M608 384l62-10M606 406l60 12"/>
+<path fill="none" stroke="#7a2f28" stroke-width="16" d="M430 452q70 28 140 0"/><circle cx="500" cy="478" r="20" fill="#f6c98a"/><path fill="none" stroke-width="5" d="M494 474v8M506 474v8"/>
+<circle cx="250" cy="690" r="44" fill="#6d5a72"/><path fill="none" stroke-width="5" d="M212 676q40 6 72 40M222 658q44 8 70 34M290 712q50 24 80 6"/>
+</g></svg>

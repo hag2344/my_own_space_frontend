@@ -79,6 +79,15 @@
   display: block;
 }
 
+.Aside .demo_expiry {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+  color: #6b6b6b;
+}
+
 .Aside .menu_logout {
   display: flex;
   flex-direction: column;

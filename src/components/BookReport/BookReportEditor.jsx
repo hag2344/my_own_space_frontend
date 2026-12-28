@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { bookReportApi, unwrapResponse } from "../../api/bookreportApi";
 import Button from "../common/Button";
 import AutoResizeTextarea from "../common/AutoResizeTextarea";
+import { errorMessage } from "../../utils/errorMessage";
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 서버 한도와 같게
 
@@ -73,7 +74,7 @@ const BookReportEditor = ({ initData, onSubmit }) => {
       setCoverPreview(url);
     } catch (err) {
       console.error("이미지 업로드 실패:", err);
-      alert(err.message || "이미지 업로드에 실패했습니다.");
+      alert(errorMessage(err, "이미지 업로드에 실패했습니다."));
     }
   };
 
@@ -135,7 +136,7 @@ const BookReportEditor = ({ initData, onSubmit }) => {
       await onSubmit?.(payload);
     } catch (err) {
       console.error("독서 기록 저장 실패:", err);
-      alert(err.message || "독서 기록 저장에 실패했습니다.");
+      alert(errorMessage(err, "독서 기록 저장에 실패했습니다."));
     } finally {
       setIsSaving(false);
       savingRef.current = false;

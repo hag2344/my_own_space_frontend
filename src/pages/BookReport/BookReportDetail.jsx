@@ -3,6 +3,7 @@ import BookReportDetailViewer from "../../components/BookReport/BookReportDetail
 import useBookReport from "../../hooks/useBookReport";
 import { bookReportApi } from "../../api/bookreportApi";
 import { PATHS } from "../../config/paths";
+import { errorMessage } from "../../utils/errorMessage";
 
 const BookReportDetail = () => {
   const { id } = useParams();
@@ -28,7 +29,7 @@ const BookReportDetail = () => {
       navigate(PATHS.bookreport, { replace: true });
     } catch (err) {
       console.error("독서 기록 삭제 실패:", err);
-      alert("서버 오류로 삭제 실패");
+      alert(errorMessage(err, "서버 오류로 삭제 실패"));
     }
   };
 

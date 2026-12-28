@@ -2,6 +2,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import BookReportEditor from "../../components/BookReport/BookReportEditor";
 import useBookReport from "../../hooks/useBookReport";
 import { bookReportApi, unwrapResponse } from "../../api/bookreportApi";
+import { errorMessage } from "../../utils/errorMessage";
 
 const BookReportModify = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ const BookReportModify = () => {
       navigate(-1);
     } catch (err) {
       console.error("독서 기록 수정 실패:", err);
-      alert(err.message || "서버 오류로 수정 실패");
+      alert(errorMessage(err, "서버 오류로 수정 실패"));
     }
   };
 

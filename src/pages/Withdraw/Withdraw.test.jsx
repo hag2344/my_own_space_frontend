@@ -57,6 +57,18 @@ describe("회원 탈퇴 화면", () => {
     expect(screen.getByRole("textbox")).toBeEnabled();
   });
 
+  it("테스트 계정은 탈퇴할 필요가 없다고 알린다", async () => {
+    server.use(
+      http.get("/api/user/me", () => ok({ nickname: "테스트 계정", demoExpiresAt: "2026-12-29T02:30:00Z" }))
+    );
+    await open("/me/withdraw");
+
+    expect(
+      await screen.findByRole("heading", { name: "테스트 계정은 탈퇴하지 않아도 됩니다" }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
   it("문구를 정확히 입력해야 카카오 확인으로 넘어갈 수 있다", async () => {
     const user = await open("/me/withdraw");
 

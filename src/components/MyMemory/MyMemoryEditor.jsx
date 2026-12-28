@@ -6,6 +6,7 @@ import Button from "../common/Button";
 import "@toast-ui/editor/dist/toastui-editor.css";
 import "./MyMemoryEditor.css";
 import AutoResizeTextarea from "../common/AutoResizeTextarea";
+import { errorMessage } from "../../utils/errorMessage";
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 서버 한도와 같게
 
@@ -68,7 +69,7 @@ const MyMemoryEditor = ({
       urlToPathMapRef.current.set(url, path);
     } catch (err) {
       console.error("이미지 업로드 실패:", err);
-      alert(err.message || "이미지 업로드에 실패했습니다.");
+      alert(errorMessage(err, "이미지 업로드에 실패했습니다."));
     }
   };
 
@@ -138,7 +139,7 @@ const MyMemoryEditor = ({
       await onSubmit?.(payload);
     } catch (err) {
       console.error("추억 저장 실패:", err);
-      alert(err.message || "추억 저장에 실패했습니다.");
+      alert(errorMessage(err, "추억 저장에 실패했습니다."));
     } finally {
       setIsSaving(false);
       savingRef.current = false;

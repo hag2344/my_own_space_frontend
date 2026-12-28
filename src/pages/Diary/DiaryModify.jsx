@@ -2,6 +2,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import DiaryEditor from "../../components/Diary/DiaryEditor";
 import useDiary from "../../hooks/useDiary";
 import { diaryApi } from "../../api/diaryApi";
+import { errorMessage } from "../../utils/errorMessage";
 
 const DiaryModify = () => {
   const { id } = useParams();
@@ -47,7 +48,7 @@ const DiaryModify = () => {
       navigate(-1);
     } catch (err) {
       console.error("일기 수정 실패:", err);
-      alert("서버 오류로 수정 실패");
+      alert(errorMessage(err, "서버 오류로 수정 실패"));
     }
   };
 

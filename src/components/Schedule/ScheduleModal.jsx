@@ -9,6 +9,7 @@ import {
 } from "../../utils/dateFormat";
 import Button from "../common/Button";
 import { mapFormToApi } from "../../mappers/scheduleMapper";
+import { errorMessage } from "../../utils/errorMessage";
 
 const ScheduleModal = ({ event = {}, onClose, onRefresh }) => {
   const [form, setForm] = useState({
@@ -126,7 +127,7 @@ const ScheduleModal = ({ event = {}, onClose, onRefresh }) => {
       onClose();
     } catch (err) {
       console.error("일정 저장 실패:", err);
-      alert("서버 오류로 저장 실패");
+      alert(errorMessage(err, "서버 오류로 저장 실패"));
     } finally {
       savingRef.current = false;
       setIsSaving(false);

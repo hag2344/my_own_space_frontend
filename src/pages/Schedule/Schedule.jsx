@@ -15,6 +15,7 @@ import {
   mapCalendarRangeToApi,
 } from "../../mappers/scheduleMapper";
 import "./Schedule.css";
+import { errorMessage } from "../../utils/errorMessage";
 
 const Schedule = () => {
   const [events, setEvents] = useState([]);
@@ -123,7 +124,7 @@ const Schedule = () => {
     } catch (err) {
       console.error("일정 이동 실패:", err);
       info.revert();
-      alert("서버 오류로 수정 실패");
+      alert(errorMessage(err, "서버 오류로 수정 실패"));
     }
   };
 
@@ -142,7 +143,7 @@ const Schedule = () => {
     } catch (err) {
       console.error("일정 리사이즈 실패:", err);
       info.revert();
-      alert("서버 오류로 수정 실패");
+      alert(errorMessage(err, "서버 오류로 수정 실패"));
     }
   };
 
@@ -163,7 +164,7 @@ const Schedule = () => {
       fetchSchedule();
     } catch (err) {
       console.error("일정 삭제 실패:", err);
-      alert("서버 오류로 삭제 실패");
+      alert(errorMessage(err, "서버 오류로 삭제 실패"));
     }
   };
 

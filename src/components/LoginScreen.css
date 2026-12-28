@@ -41,7 +41,73 @@
   height: 100%;
 }
 
+.LoginScreen .right_section button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.LoginScreen .login_start,
+.LoginScreen .demo_login {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 300px;
+  min-height: 45px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.LoginScreen .login_start {
+  background: black;
+  color: white;
+}
+
+.LoginScreen .login_start:hover {
+  background: #464646;
+}
+
+.LoginScreen .demo_login {
+  margin-top: 10px;
+  border: 1px solid #b5927f;
+  background: #fbf5f1;
+  color: #4a342a;
+}
+
+.LoginScreen .demo_login:hover:enabled {
+  background: #f3e7df;
+}
+
+.LoginScreen .demo_note,
+.LoginScreen .login_error {
+  max-width: 300px;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  color: #6b6b6b;
+}
+
+.LoginScreen .login_error {
+  color: #b90000;
+}
+
+.LoginScreen .login_back {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 16px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+  cursor: pointer;
+}
+
 .LoginScreen .kakao_login {
+  max-width: 300px;
   padding: 0;
   border: none;
   background: none;

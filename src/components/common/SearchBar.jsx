@@ -26,7 +26,7 @@ const SearchBar = ({
           }}
         />
         <button type="button" onClick={onSearch}>
-          <img src="./icon-search.svg" alt="search" />
+          <img src="/icon-search.svg" alt="search" />
         </button>
       </div>
       <Button type={"New"} text={ButtonName} onClick={onClick} />
